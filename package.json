@@ -1,0 +1,71 @@
+{
+  "name": "bnn-custom",
+  "version": "2.47.0",
+  "private": true,
+  "//": "⚠️ 禁止添加 \"type\": \"module\"。本包内含 UMD/CJS 依赖（lib/lunar/lunar.js），一旦声明 type=module 会导致 require 失效。",
+  "description": "QQ 机器人扩展包（积分/玩法/群史/日记/黑话/结缘…），作为 DSH 插件安装后自动铺到 qqbot 扩展目录",
+  "license": "MIT",
+  "author": "Bnnforce",
+  "files": [
+    "plugin/**",
+    "cordis.patch.yml",
+    "inbound/**",
+    "outbound/**",
+    "hooks/**",
+    "commands/**",
+    "tools/**",
+    "botplay/**",
+    "lib/**",
+    "templates/**",
+    "docs/**",
+    "qqbot-pack.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "PRIVACY.md",
+    "SECURITY.md",
+    "THIRD-PARTY.md",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "keywords": [
+    "qqbot",
+    "dsh",
+    "extension",
+    "extension-pack"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@zaofan/dsh-qqbot": ">=1.13.39"
+  },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "doctor:fix": "node scripts/doctor.mjs --fix",
+    "sync:botplay": "node scripts/sync-botplay.mjs",
+    "check": "node scripts/check-syntax.mjs",
+    "report": "node ./lib/scripts/weekly-report.mjs",
+    "test": "node test/smoke.mjs",
+    "test:directions": "node test/directions.mjs",
+    "init:directions": "node scripts/init-directions.mjs",
+    "test:master": "node test/master-switch.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bnnforce/dsh-bnn-custom.git"
+  },
+  "homepage": "https://github.com/Bnnforce/dsh-qqbot-bnn-custom#readme",
+  "bugs": {
+    "url": "https://github.com/Bnnforce/dsh-qqbot-bnn-custom/issues"
+  },
+  "main": "plugin/installer.mjs",
+  "dsh": {
+    "manifestVersion": 1,
+    "engines": {
+      "dsh": ">=0.2.2-rc.1"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# bnn-custom 扩展包的 DSH 插件 patch
+#
+# 这个包本身不是 DSH 功能插件，只是一个「安装器」：
+# 加载时把扩展文件铺到 qqbot 的 extension-packs 目录。
+- insert:
+    - id: bnn-custom-pack
+      name: 'bnn-custom'
+      config:
+        qqbotDataRoot: ''
+        force: false
