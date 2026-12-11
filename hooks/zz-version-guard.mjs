@@ -20,7 +20,7 @@ import { checkPluginCompat, versionAtLeast } from '../lib/pure/version.mjs';
 import { registerWithFallback } from './zz-central-scheduler.mjs';
 
 export const name = 'version-guard';
-const OUT = join(EXT_DATA, 'version-guard.json');
+const OUT = join(USER_DATA, 'state', 'version-guard.json');
 /** 降级用的原节律（仅当任务中心没接管时才生效）。 */
 const FALLBACK_MS = 60_000;
 
@@ -51,7 +51,7 @@ function versions() {
   };
 }
 function write(row) {
-  try { mkdirSync(EXT_DATA, { recursive: true }); writeJsonAtomic(OUT, row); } catch { /* ignore */ }
+  try { mkdirSync(join(USER_DATA, 'state'), { recursive: true }); writeJsonAtomic(OUT, row); } catch { /* ignore */ }
 }
 function warn(env, msg) {
   try { (env.logger ?? env.log)?.warn?.(`[version-guard] ${msg}`); } catch { /* ignore */ }

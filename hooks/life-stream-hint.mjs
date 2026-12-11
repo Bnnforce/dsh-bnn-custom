@@ -30,7 +30,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { appendLogRotating } from '../lib/log-rotate.mjs';
 import { join } from 'node:path';
 
-import { EXT_DATA } from '../lib/pack-paths.mjs';
+import { EXT_DATA, USER_DATA } from '../lib/pack-paths.mjs';
 import { readTodayLog } from '../lib/life-stream/store.mjs';
 import { registerWithFallback } from './zz-central-scheduler.mjs';
 
@@ -66,7 +66,7 @@ const lastInject = new Map();
 
 function diag(tag, data) {
   try {
-    const dir = join(EXT_DATA, 'life-stream');
+    const dir = join(USER_DATA, 'content', 'life');
     mkdirSync(dir, { recursive: true });
     appendLogRotating(join(dir, 'inject.log'),
       // ⚠️ 2026-12-01 修：第三参是 maxBytes，不是编码（原来传 'utf8' 导致永不轮转）

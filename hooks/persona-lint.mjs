@@ -14,7 +14,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { writeJsonAtomic } from '../lib/pure/atomic.mjs';
 import { join } from 'node:path';
-import { EXT_DATA, WORKSPACE_ROOT } from '../lib/pack-paths.mjs';
+import { EXT_DATA, WORKSPACE_ROOT, USER_DATA } from '../lib/pack-paths.mjs';
 import { PERSONA_ROOT } from '../lib/dirs.mjs';
 import { registerWithFallback } from './zz-central-scheduler.mjs';
 import { DATA_ROOT } from '../lib/pack-paths.mjs';
@@ -23,7 +23,7 @@ export const name = 'persona-lint';
 
 const RULES_DIR = join(PERSONA_ROOT, '规则');
 const CARDS_DIR = join(PERSONA_ROOT, '角色卡');
-const OUT = join(EXT_DATA, 'persona-lint.json');
+const OUT = join(USER_DATA, 'state', 'persona-lint.json');
 const MARKERS = ['P0', 'P0M', 'P0O', 'P0C', 'P0R', 'P0G', 'P0T', 'P1Q'];
 
 /**
@@ -124,7 +124,7 @@ function lint(env) {
     //   现在把 cardBaseline 的判定结果也纳入签名。
     const sig = JSON.stringify([row.missing, row.cards, row.emptyCards, row.cardBaseline]);
     if (sig !== lastSig) {
-      mkdirSync(EXT_DATA, { recursive: true });
+      mkdirSync(join(USER_DATA, 'state'), { recursive: true });
       writeJsonAtomic(OUT, row);
       lastSig = sig;
       if (missing.length) {

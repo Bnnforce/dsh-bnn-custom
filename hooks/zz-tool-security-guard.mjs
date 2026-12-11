@@ -63,7 +63,8 @@ const FILE_REG_TTL_MS = 30 * 60 * 1000;
 const numOr0 = (n) => (Number.isFinite(Number(n)) ? Number(n) : 0);
 const CWD_PREFIX = `${WORKSPACE_ROOT}/Bot`;
 // 2026-11-01 审查 P2-10：日志路径可被测试注入，避免 mock 往生产审计日志里写假 DENY。
-const LOG = process.env.QQBOT_GUARD_LOG || `${DATA_ROOT}/.qqbot-extensions/data/security-guard.log`;
+// ★ 2026-12-11 迁移收尾：日志写新树 logs/，不再写 .qqbot-extensions/data
+const LOG = process.env.QQBOT_GUARD_LOG || `${WORKSPACE_ROOT}/Bot/用户数据/logs/security-guard.log`;
 
 /**
  * 设备/屏幕控制面工具清单（2026-11-02 主人撤回 root 与虚拟屏权限后**整体下线**）。

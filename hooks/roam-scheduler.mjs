@@ -32,7 +32,7 @@ function diagRoam(line) {
   try { diag(line); } catch { /* 诊断写不进去绝不影响主流程 */ }
 }
 import { registerWithFallback } from './zz-central-scheduler.mjs';
-import { EXT_DATA } from '../lib/pack-paths.mjs';
+import { EXT_DATA, USER_DATA } from '../lib/pack-paths.mjs';
 import { barePeerId, wakeSafely, isRegisteredGroup } from '../lib/peer-id.mjs';
 
 export const name = 'roam-scheduler';
@@ -70,7 +70,7 @@ const WAKE_COOLDOWN_MS = 6 * 3600_000;   // 6 小时
  */
 function noteWakeResult(gid, ok) {
   try {
-    const dir = join(EXT_DATA, 'roam');
+    const dir = join(USER_DATA, 'content', 'roam');
     const file = join(dir, 'wake-fails.json');
     let db = {};
     try { if (existsSync(file)) db = JSON.parse(readFileSync(file, 'utf8')) || {} } catch { db = {} }
@@ -106,7 +106,7 @@ function noteWakeResult(gid, ok) {
  */
 function isCoolingDown(gid, now) {
   try {
-    const file = join(EXT_DATA, 'roam', 'wake-fails.json');
+    const file = join(USER_DATA, 'content', 'roam', 'wake-fails.json');
     if (!existsSync(file)) return false;
     const db = JSON.parse(readFileSync(file, 'utf8')) || {};
     const cur = db[gid];

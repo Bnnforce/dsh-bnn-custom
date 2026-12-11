@@ -65,7 +65,7 @@
  */
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
-import { EXT_DATA } from '../lib/pack-paths.mjs';
+import { EXT_DATA , USER_DATA } from '../lib/pack-paths.mjs';
 import { dirname, join } from 'node:path';
 import { registerWithFallback } from './zz-central-scheduler.mjs';
 import { barePeerId } from '../lib/peer-id.mjs';
@@ -153,7 +153,7 @@ function log(...args) {
       at: new Date().toISOString(),
       msg: args.map((a) => (typeof a === 'string' ? a : JSON.stringify(a))).join(' '),
     }) + '\n';
-    appendFileSync(join(EXT_DATA, 'heartbeat-bridge.log'), line, 'utf8');
+    appendFileSync(join(USER_DATA, 'logs', 'heartbeat-bridge.log'), line, 'utf8');
   } catch { /* 落盘失败不影响主流程 */ }
 }
 
