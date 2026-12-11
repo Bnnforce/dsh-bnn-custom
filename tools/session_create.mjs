@@ -17,6 +17,7 @@
  * ⚠️ 主人定（2026-10-12）：**派活是"父"的职责** ⇒ 本工具只在 QQ 会话注册（`expose: 'qq'`），
  *   子会话看不到，免得无限套娃。回执通道是 `session_send`（那个对子会话开放）。
  */
+import { defineTool } from '../lib/core/tool.mjs';
 import { statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -39,7 +40,7 @@ async function loadWatchLib() {
 /** 2026-10-21 安全：QQ 会话里只有主人能调用这些高权限工具；web/终端会话（peer 为空）放行 */
 import { ownerOnlyInQQ } from './lib/owner.mjs';
 
-export default {
+export default defineTool({
   name: 'session_create',
   // ★ 2026-10-12 主人定：父会话专用 ⇒ 只在 QQ 会话注册（子会话不可见）。
   expose: 'qq',
@@ -222,4 +223,4 @@ agent_preset: { type: 'string', description: '人设（agent 预设）：收**�
 
     return { ok: true, msg: out.join('\n') + `\n\n新会话 id = ${sid}\n（用 session_watch 看钩子名单；用 session_children 看血缘）` };
   },
-};
+});;

@@ -12,6 +12,8 @@
  * 为什么不能反：出口业务可能耗时/失败，先执行再扣分会出现"白拿"。
  * ═══════════════════════════════════════════════════════════════════════════
  */
+import { defineCommand } from '../lib/core/command.mjs';
+import { reply as say } from '../lib/core/reply.mjs';
 import { commandPeer } from '../lib/pure/card-kit.mjs';
 import { DATA_ROOT, EXT_ROOT, WORKSPACE_ROOT } from '../lib/pack-paths.mjs';
 import { POINTS_ROOT } from '../lib/dirs.mjs';
@@ -53,23 +55,14 @@ async function personaOf(gid) {
   return '';
 }
 
-async function say(ctx, md) {
-  const caps = ctx?.caps ?? ctx;
-  if (typeof caps?.markdown === 'function') {
-    try {
-      const ok = await caps.markdown(md);
-      if (ok) return '';
-    } catch { /* 落到返回文本 */ }
-  }
-  return md;
-}
 
-export default {
+
+export default defineCommand({
   name: ["抽奖","lottery","choujiang"],
   description: '花积分抽一次奖（30 分）',
   usage: '/抽奖',
 
-  async handler(ctx) {
+  async run(ctx) {
     const raw = String(ctx?.command?.raw ?? ctx?.rawArgs ?? '').trim();
     const { gid, uid } = commandPeer(ctx);
     if (!uid) return await say(ctx, '认不出你是谁。');
@@ -133,4 +126,4 @@ export default {
 
     return await say(ctx, out);
   },
-};
+});;

@@ -46,6 +46,7 @@
  *   · docs/extension-contract.md §「主动唤醒别人的会话：怎么写 prompt」
  * ═══════════════════════════════════════════════════════════════════════════
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import { DATA_ROOT, EXT_ROOT } from '../lib/pack-paths.mjs';
 
 // ★ 2026-11-26 性能修复：移除缓存破坏 import。
@@ -132,12 +133,12 @@ export function buildBriefing(stats, opts = {}) {
   return lines.join('\n');
 }
 
-export default {
+export default defineCommand({
   name: ['回忆录', 'memoir', '群回忆录'],
   description: '让她讲讲这个群最近发生了什么（近 7 天）',
   usage: '/回忆录 [天数]',
 
-  async handler(ctx) {
+  async run(ctx) {
     try {
       const M = await memoirMod();
 
@@ -211,4 +212,4 @@ export default {
       return { kind: 'text', content: '回忆录暂时生成不出来，等会儿再试试？' };
     }
   },
-};
+});;

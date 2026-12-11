@@ -7,6 +7,7 @@
  * 默认只查“当前群”；群里所有人可查本群。查别的群需要主人权限（按群隔离，不混名单）。
  * 问“这是谁/谁是谁/群里有谁”时调用本工具；不要凭印象编名单。
  */
+import { defineTool } from '../lib/core/tool.mjs';
 import { dataRootOf } from '../lib/pure/envs.mjs';
 import { isOwnerEnv } from './lib/owner.mjs';
 import { readFileSync } from 'node:fs';
@@ -69,7 +70,7 @@ function resolveGroup(args, env, groups) {
   return { gid: cur, name: String(groups?.[cur]?.name ?? '') };
 }
 
-export default {
+export default defineTool({
   name: 'group_members',
   expose: 'qq',
   description: '查询某个 QQ 群的本地成员名单（只含说过话/申请入群的人，按最近发言排序）。问“这是谁/谁是谁/群里有谁”时调用；默认查当前群，查别的群需要主人权限。不要凭记忆编名单。',
@@ -101,4 +102,4 @@ export default {
     const msg = [head, ...lines].join('\n') + '\n注：台账只包含在群里说过话/申请过入群的人，不是完整群名单。';
     return { ok: true, msg, data: { gid: target.gid, name: target.name, total, members: picked } };
   },
-};
+});;

@@ -1,4 +1,5 @@
 /** group_birthday：按当前群查询/添加/删除生日档（AI 工具） */
+import { defineTool } from '../lib/core/tool.mjs';
 import { dataRootOf, groupIdOf, listBirthdays, parseBirthdayDate, saveBirthday, removeBirthday, renderQuery, isOwner } from '../lib/birthday.mjs';
 
 function info(env) {
@@ -8,7 +9,7 @@ function info(env) {
     owner: isOwner(env),
   };
 }
-export default {
+export default defineTool({
   name: 'group_birthday',
   expose: 'qq',
   /**
@@ -61,4 +62,4 @@ export default {
     }
     return { ok: false, msg: 'action 只支持 list / all / add / remove' };
   },
-};
+});;

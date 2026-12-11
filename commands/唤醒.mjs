@@ -1,3 +1,4 @@
+import { defineCommand } from '../lib/core/command.mjs';
 /**
  * 唤醒.mjs —— /唤醒 扩展命令：手动叫醒鲸鱼娘（2026-10-16 主人需求）
  *
@@ -34,12 +35,12 @@ const WAKE_PREFIX = '[用户呼唤]';
 /** 默认呼唤文案 */
 const DEFAULT_SAY = '用户在呼唤你';
 
-export default {
+export default defineCommand({
   name: ['唤醒', 'wake', 'huanxing'],
   description: '强制唤醒: /唤醒 [要说的话] —— 把这句话当作"用户在呼唤你"送进会话（私聊没有 @，用它代替）',
   usage: '/唤醒 [要说的话]',
 
-  async handler(ctx) {
+  async run(ctx) {
     // 2026-10-21 安全：/唤醒 会强行开 AI 回合，只给主人用（owners 未配置时 fail-open）
     const _owners = Array.isArray(ctx?.caps?.owners) ? ctx.caps.owners : (Array.isArray(ctx?.owners) ? ctx.owners : []);
     const _isOwner = ctx?.caps?.user?.isOwner ?? ctx?.user?.isOwner ?? ctx?.isOwner;
@@ -73,4 +74,4 @@ export default {
       wake: { content: text, senderName: who },
     };
   },
-};
+});;

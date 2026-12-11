@@ -22,6 +22,7 @@
  *   那个脚本脱离引擎进程树，引擎被杀它也活着，能把 am start 做完。
  * ═══════════════════════════════════════════════════════════════════════════
  */
+import { defineTool } from '../lib/core/tool.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -292,7 +293,7 @@ function scheduleRestart(delaySec = 3) {
   }
 }
 
-export default {
+export default defineTool({
   name: 'self_restart',
   expose: 'qq',
   description:
@@ -371,7 +372,7 @@ export default {
       delaySec: delay,
     };
   },
-};
+});;
 
 /**
  * 仅供测试的入口（2026-12-09）。

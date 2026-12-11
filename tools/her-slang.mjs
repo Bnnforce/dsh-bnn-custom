@@ -8,6 +8,7 @@
  * 数据源：{PERSONA_ROOT}/黑话本/<gid前8位>/黑话.md
  * ⚠️ 只读「已确认」，候选.md 永不读（防误判内容进上下文）
  */
+import { defineTool } from '../lib/core/tool.mjs';
 import { PERSONA_ROOT } from '../lib/io/persona-store.mjs';
 import { readSlang, groupDir } from '../lib/slang/store.mjs';
 import { GID_PATTERN } from '../lib/slang/config.mjs';
@@ -24,7 +25,7 @@ function currentGid(env) {
   } catch { return ''; }
 }
 
-export default {
+export default defineTool({
   name: 'her_slang',
   expose: 'qq',
   description:
@@ -75,4 +76,4 @@ export default {
     if (all.length > 15) lines.push(`…还有 ${all.length - 15} 条`);
     return { ok: true, msg: lines.join('\n'), data: { count: all.length, items: all.slice(0, 15) } };
   },
-};
+});;

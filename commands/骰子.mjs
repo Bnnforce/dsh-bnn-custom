@@ -19,6 +19,7 @@
  *
  * 冷却：同人同群 2 秒（卡片路径不经过这里，游戏事件本身靠点击节奏天然限流）。
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { rollDice, resolveConfig, DEFAULT_CONFIG } from '../lib/pure/game-core.mjs';
@@ -53,12 +54,12 @@ function nsOf(ctx) {
   return resolveNs(ctx);
 }
 
-export default {
+export default defineCommand({
   name: ['骰子', 'dice', 'touzi'],
   description: '掷骰子：/骰子 发卡片（可连点）；/骰子 2d6 指定骰子（纯文本）',
   usage: '/骰子 [NdM]',
 
-  async handler(ctx) {
+  async run(ctx) {
     const raw = String(ctx?.command?.raw ?? ctx?.rawArgs ?? '').trim();
 
     // ── 不带参数 → botplay 卡片（可连点「再来一次」）──
@@ -81,4 +82,4 @@ export default {
     // ── 带参数 → 纯文本（参数真正生效）──
     return runGameCommand(ctx, '骰子', (cfg, expr) => rollDice(expr, cfg));
   },
-};
+});;

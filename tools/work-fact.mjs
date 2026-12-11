@@ -26,6 +26,7 @@
  *   这些作品事实是**固定的**，一次写死长期可用，本地读取零延迟零成本。
  * ═══════════════════════════════════════════════════════════════════════════
  */
+import { defineTool } from '../lib/core/tool.mjs';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { PERSONA_ROOT } from '../lib/io/persona-store.mjs';
@@ -284,7 +285,7 @@ function renderSections(sections, names) {
   return out.join('\n').trim();
 }
 
-export default {
+export default defineTool({
   name: 'work_fact',
   expose: 'qq',
   description:
@@ -407,4 +408,4 @@ export default {
       data: { title: cleanTitle(title), kind: hit.kind, uncertain },
     };
   },
-};
+});;

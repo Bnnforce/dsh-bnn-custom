@@ -13,6 +13,7 @@
 
  * ⚠️ 只有主人能用（改的是人格记忆，不能被群友乱动）。
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import { EXT_ROOT } from '../lib/pack-paths.mjs';
 import { PERSONA_ROOT } from '../lib/dirs.mjs';
 
@@ -42,15 +43,6 @@ function peerOf(ctx) {
 }
 
 /** 发文本。 */
-async function say(ctx, text) {
-  const caps = ctx?.caps ?? ctx;
-  try {
-    if (typeof caps.sendText === 'function') return await caps.sendText(text);
-    if (typeof caps.reply === 'function') return await caps.reply(text);
-    if (typeof caps.send === 'function') return await caps.send({ content: text });
-  } catch { /* ignore */ }
-  return null;
-}
 
 /**
  * 解析子命令。
@@ -153,12 +145,12 @@ async function run(ctx) {
   return say(ctx, ['用法：', '/黑话          看总览', '/黑话 候选      看待确认', '/黑话 确认 <词>  加进黑话本', '/黑话 删除 <词>  删掉'].join('\n'));
 }
 
-export default {
+export default defineCommand({
   name: ['黑话', '梗', 'slang'],
   description: '黑话本的确认与管理（只有主人能用）',
   usage: '/黑话 | /黑话 候选 | /黑话 确认 <词> | /黑话 删除 <词>',
 
-  async handler(ctx) {
+  async run(ctx) {
     return run(ctx);
   },
-};
+});;

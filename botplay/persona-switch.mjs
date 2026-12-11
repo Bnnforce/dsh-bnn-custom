@@ -1,4 +1,5 @@
 /** 人格切换卡：动态读取 人格/角色卡/*.md，文件名去 .md 作为人格 ID。 */
+import { cardOf } from '../lib/core/card.mjs';
 import { loadState, saveState, groupState, cooldownLeft, cooldownText, overlayReady } from '../lib/io/persona-switch.mjs';
 import { listPersonaChoices, normalizePersonaName, resolvePersonaName, composePrompt, readConfig, defaultPersona, scanPersonaFolder } from '../lib/io/persona-store.mjs';
 import { settingsUpdateUrl } from '../lib/dsh-api.mjs';
@@ -86,7 +87,7 @@ function current(ctx) {
   return { state, gid, gs, cfg };
 }
 function setCard(ctx, msg = '') {
-  const c = ctx.card();
+  const c = cardOf(ctx);
   const cur = current(ctx);
   if (!cur) {
     c.contentText = '## 🎭 人格切换\n\n这个功能只能在群里用。';

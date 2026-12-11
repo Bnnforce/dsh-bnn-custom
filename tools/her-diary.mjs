@@ -16,6 +16,7 @@
  *   只读「本群」的日记，不跨群。
  * ═══════════════════════════════════════════════════════════════════════════
  */
+import { defineTool } from '../lib/core/tool.mjs';
 import { currentPersonaOf } from '../lib/io/persona-path.mjs';
 import { readDiary, listDates, ymdOf, ymdYesterday } from '../lib/diary/store.mjs';
 
@@ -25,7 +26,7 @@ function currentGid(env) {
   return scope === 'group' && id ? id : '';
 }
 
-export default {
+export default defineTool({
   name: 'her_diary',
   expose: 'qq',
   description:
@@ -70,4 +71,4 @@ export default {
       return { ok: false, msg: `读日记时出错了（${e instanceof Error ? e.message : String(e)}）。` };
     }
   },
-};
+});;

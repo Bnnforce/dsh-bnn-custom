@@ -2,6 +2,7 @@
  * /群友生日查询
  * 一个群一个生日档；群成员可查本群、可登记自己的生日；主人可加/改/删任意群友。
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import {
   dataRootOf, groupIdOf, listBirthdays, parseBirthdayDate,
   saveBirthday, removeBirthday, renderQuery, isOwner,
@@ -24,11 +25,11 @@ const HELP = [
   '/群友生日查询 删除 张三         主人删除',
 ].join('\n');
 
-export default {
+export default defineCommand({
   name: ['群友生日查询', '生日查询'],
   description: '按当前群查询/添加/删除群友生日；一群一档，不跨群',
   usage: '/群友生日查询 [全部 | 加 昵称 1月19日 | 删除 昵称]',
-  async handler(ctx) {
+  async run(ctx) {
     const i = info(ctx);
     if (!i.root) return '拿不到数据根，暂时用不了生日档。';
     if (!i.gid) return '这个功能只能在群里用；私聊不跨群查生日。';
@@ -64,4 +65,4 @@ export default {
 
     return HELP;
   },
-};
+});;

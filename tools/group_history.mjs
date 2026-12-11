@@ -25,6 +25,7 @@
  *   · x   = 正文（图片等非文本消息通常为空）
  *   · me  = true 表示这条是机器人自己发的
  */
+import { defineTool } from '../lib/core/tool.mjs';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { isOwnerEnv } from './lib/owner.mjs';
@@ -99,7 +100,7 @@ function readDay(dir, date) {
   } catch { return []; }
 }
 
-export default {
+export default defineTool({
   name: 'group_history',
   expose: 'qq',
   description:
@@ -227,7 +228,7 @@ export default {
       return { ok: false, msg: `读群记录时出错了（${e instanceof Error ? e.message : String(e)}），先按记不清处理吧。` };
     }
   },
-};
+});;
 
 /** QQBot 有些图片消息把类型塞在别的字段里，这里做个轻量兜底判断。 */
 function kvIsImage(m) {

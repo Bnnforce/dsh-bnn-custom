@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { formatCardText } from '../lib/pure/card-format.mjs';
 import { navButtons, handleNavClick } from '../lib/pure/card-nav.mjs';
 import { DATA_ROOT, EXT_ROOT } from '../lib/pack-paths.mjs';
-import { writeCard } from '../lib/pure/card-write.mjs';
+import { writeCard } from '../lib/core/card.mjs';
 
 // ★ 2026-11-26 性能修复：移除缓存破坏 import。
 //   原来写 import(LIB + "?t=" + Date.now()) —— 每次调用都新建模块实例，

@@ -25,6 +25,7 @@
  *   · 找不到该人格的清单 → 友好提示，不抛错
  *   · 本工具只返回**事实**，不生成对话（她怎么说由模型决定）
  */
+import { defineTool } from '../lib/core/tool.mjs';
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { PERSONA_ROOT } from '../lib/io/persona-store.mjs';
@@ -213,7 +214,7 @@ function render(catName, subs, topN = 0, idx = new Map()) {
   return lines.join('\n');
 }
 
-export default {
+export default defineTool({
   name: 'her_taste',
   expose: 'qq',
   description:
@@ -364,4 +365,4 @@ export default {
       data: { persona, category: cat, mood: mood || null, query: q || null },
     };
   },
-};
+});;

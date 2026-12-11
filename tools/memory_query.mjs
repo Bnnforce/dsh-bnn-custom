@@ -14,6 +14,7 @@
  *   ⚠️ 纯只读：绝不写任何数据（零风险）
  * ═══════════════════════════════════════════════════════════════════════════
  */
+import { defineTool } from '../lib/core/tool.mjs';
 import { readPerson, readGroup, readChronicle, readRelations, readLifeStream, readSlang, overview } from '../lib/memory/read.mjs';
 import { associate } from '../lib/memory/associate.mjs';
 import { commandPeer } from '../lib/pure/card-kit.mjs';
@@ -41,7 +42,7 @@ function clip(s, n) {
   return t.length <= n ? t : t.slice(0, n) + '…';
 }
 
-export default {
+export default defineTool({
   name: 'memory_query',
   description: [
     '查询机器人的长期记忆。',
@@ -214,4 +215,4 @@ export default {
       return { ok: false, error: e instanceof Error ? e.message : String(e) };
     }
   },
-};
+});;

@@ -21,6 +21,7 @@
  *
  * 用法：`/memcheck`（仅主人；数据是进程级的，群友看了也没用且可能泄漏会话规模）
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { EXT_DATA } from '../lib/pack-paths.mjs';
@@ -75,12 +76,12 @@ function fmtAgo(ts) {
   return `${(d / 3600_000).toFixed(1)}小时前`;
 }
 
-export default {
+export default defineCommand({
   name,
   description: '内存自检：进程内存 + 会话数 + 扩展侧无界表规模（仅主人）',
   usage: '/memcheck',
 
-  async handler(ctx) {
+  async run(ctx) {
     // 权限：数据是进程级的（会话规模、缓存条数），只给主人
     const caps = ctx?.caps ?? ctx;
     const owners = Array.isArray(caps?.owners) ? caps.owners : [];
@@ -133,4 +134,4 @@ export default {
     }
     return { kind: 'text', content: md };
   },
-};
+});;

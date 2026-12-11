@@ -17,7 +17,7 @@ import { pathToFileURL } from 'node:url';
 import { withClickerMention } from '../lib/pure/card-format.mjs';
 import { navButtons, handleNavClick } from '../lib/pure/card-nav.mjs';
 import { DATA_ROOT, EXT_ROOT } from '../lib/pack-paths.mjs';
-import { writeCard } from '../lib/pure/card-write.mjs';
+import { writeCard, setCard } from '../lib/core/card.mjs';
 
 // ★ 2026-11-26 性能修复：移除缓存破坏 import。
 //   原来写 import(LIB + "?t=" + Date.now()) —— 每次调用都新建模块实例，
@@ -35,10 +35,7 @@ async function lib(ctx) {
   return cachedImport(pathToFileURL(join(EXT_ROOT, 'lib', 'pure', 'calendar.mjs')).href);
 }
 
-/** ★ 2026-12-08：委托给统一写盘层 lib/pure/card-write.mjs（原来是各模块自己实现）。 */
-function setCard(ctx, text, buttons = []) {
-  return writeCard(ctx, text, buttons, { buttonsPerRow: 3 });
-}
+
 
 /** 日历卡片的按钮：刷新 + 功能按钮（不含日历自己）。 */
 function calendarButtons() {

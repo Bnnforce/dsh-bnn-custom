@@ -23,6 +23,7 @@
  *   没有交互按钮，所以不用 markdownCard，用 caps.markdown() 即可。
  * ═══════════════════════════════════════════════════════════════════════════
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import { currentPersonaOf } from '../lib/io/persona-path.mjs';
 import { readDiary, ymdOf, ymdYesterday } from '../lib/diary/store.mjs';
 
@@ -37,12 +38,12 @@ function peerOf(ctx) {
   return /^[0-9A-Fa-f]{32}$/.test(gid) ? gid : '';
 }
 
-export default {
+export default defineCommand({
   name,
   description: '看她的日记（今天/昨天/指定日期）',
   usage: '/日记 [昨天 | YYYY-MM-DD]',
 
-  async handler(ctx) {
+  async run(ctx) {
     const gid = peerOf(ctx);
     if (!gid) return { kind: 'text', content: '这个命令只能在群里用哦。' };
 
@@ -85,4 +86,4 @@ export default {
     }
     return { kind: 'text', content: md };
   },
-};
+});;

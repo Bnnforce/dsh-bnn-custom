@@ -30,7 +30,7 @@ import { navButtons, handleNavClick } from '../lib/pure/card-nav.mjs';
 import { title, note, compose, bar } from '../lib/pure/card-theme.mjs';
 import { EXT_ROOT, DATA_ROOT } from '../lib/pack-paths.mjs';
 import { POINTS_ROOT } from '../lib/dirs.mjs';
-import { writeCard } from '../lib/pure/card-write.mjs';
+import { setCard as setCardCore } from '../lib/core/card.mjs';
 
 // ── 模块缓存（避免每次 import 新建实例，见 fortune.mjs 的教训）
 const __MOD_CACHE = new Map();
@@ -108,7 +108,7 @@ const DRAWN_BUTTONS = [
 
 /** ★ 2026-12-08：委托给统一写盘层 lib/pure/card-write.mjs（原来是各模块自己实现）。 */
 function setCard(ctx, text, buttons = []) {
-  return writeCard(ctx, text, buttons, { buttonsPerRow: 2 });
+  return setCardCore(ctx, text, buttons, 2);
 }
 
 /**

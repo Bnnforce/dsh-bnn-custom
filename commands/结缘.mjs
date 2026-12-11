@@ -6,14 +6,15 @@
  * ⚠️ 命令上下文的群号字段是 `ctx.caps.peerId`（不是 `ctx.event.peerId`），
  *    这里用 `lib/pure/card-kit.mjs` 里验证过的 `fireCard`。
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import { fireCard } from '../lib/pure/card-kit.mjs';
 
-export default {
+export default defineCommand({
   name: ['结缘', 'yuanfen', 'pairing'],
   description: '抽一个本群群友结缘：一人一天一次，按缘分档位给积分',
   usage: '/结缘',
 
-  async handler(ctx) {
+  async run(ctx) {
     // 首选：发结缘卡
     if (await fireCard(ctx, 'pairing')) return '';
 
@@ -38,4 +39,4 @@ export default {
     }
     return md;
   },
-};
+});;

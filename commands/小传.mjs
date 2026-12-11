@@ -16,6 +16,7 @@
  *
  * ⚠️ 只有主人能用（改的是她的人格记忆 + 全局开关）。
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import { EXT_DATA } from '../lib/pack-paths.mjs';
 import { CONFIG_FILE, readPeopleMemoConfig, DEFAULT_CONFIG } from '../lib/people-memo/config.mjs';
 import { listMemos, readMemo, deleteMemo, resolveWho, layeredLines } from '../lib/people-memo/store.mjs';
@@ -34,15 +35,6 @@ function peerOf(ctx) {
   return { gid, isOwner, senderName };
 }
 
-async function say(ctx, text) {
-  const caps = ctx?.caps ?? ctx;
-  try {
-    if (typeof caps.sendText === 'function') return await caps.sendText(text);
-    if (typeof caps.reply === 'function') return await caps.reply(text);
-    if (typeof caps.send === 'function') return await caps.send({ content: text });
-  } catch { /* ignore */ }
-  return null;
-}
 
 function parseArgs(text) {
   const raw = String(text || '').trim();
@@ -153,12 +145,12 @@ async function run(ctx) {
   return say(ctx, out.join('\n'));
 }
 
-export default {
+export default defineCommand({
   name: ['小传', '群友小传', 'peoplememo'],
   description: '群友小传的查看与开关（只有主人能用）',
   usage: '/小传 | /小传 <昵称> | /小传 开关 [开|关] | /小传 注入 [开|关] | /小传 删 <昵称>',
 
-  async handler(ctx) {
+  async run(ctx) {
     return run(ctx);
   },
-};
+});;

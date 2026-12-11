@@ -13,6 +13,7 @@
  *   · 不输出 markdown 数据面板（**标题** / UP主：/ 字幕：/ 画面：）
  *   · 一句话说清楚：多长、什么内容、有没有字幕
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import { watchManual, resolveConfig } from '../lib/roam/index.mjs';
 import { diag as diagCmd } from '../lib/roam/store.mjs';
 import { buildCard, sendCard } from '../lib/roam/card.mjs';
@@ -88,12 +89,12 @@ function humanPlay(n) {
   return v + ' 播放';
 }
 
-export default {
+export default defineCommand({
   name: ['看', 'watch', 'bili'],
   description: '看一个 B站 视频（/看 BV号，加「卡片」二字发卡片）',
   usage: '/看 <BV号或链接> [卡片]',
 
-  async handler(ctx) {
+  async run(ctx) {
     const raw = String(ctx?.command?.raw ?? ctx?.rawArgs ?? '').trim();
     if (!raw) {
       return '要给我一个 BV 号呀，比如 /看 BV1fY4y1F7GL';
@@ -225,4 +226,4 @@ export default {
 
     return { wake: { content: L.join(String.fromCharCode(10)) } };
   },
-};
+});;

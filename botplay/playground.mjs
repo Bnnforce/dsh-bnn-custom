@@ -33,7 +33,7 @@
  */
 import { runNav } from '../lib/pure/card-nav.mjs';
 import { title, note, compose } from '../lib/pure/card-theme.mjs';
-import { writeCard } from '../lib/pure/card-write.mjs';
+import { setCard as setCardCore } from '../lib/core/card.mjs';
 
 /**
  * 玩法清单（**唯一真相源**）。
@@ -63,7 +63,7 @@ const BUTTONS_PER_ROW = 3;
 
 /** ★ 2026-12-08：委托给统一写盘层 lib/pure/card-write.mjs。 */
 function setCard(ctx, text, buttons = []) {
-  return writeCard(ctx, text, buttons, { buttonsPerRow: BUTTONS_PER_ROW });
+  return setCardCore(ctx, text, buttons, BUTTONS_PER_ROW);
 }
 
 /**

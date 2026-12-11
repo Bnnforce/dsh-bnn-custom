@@ -9,6 +9,7 @@
  *
  * ★ 降级为什么必须留：botplay 事件被删/插件没启动时，/日历 不能变成"报错"。
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import { buildCalendarText } from '../lib/pure/calendar.mjs';
 import { fireCard, commandPeer } from '../lib/pure/card-kit.mjs';
 
@@ -28,12 +29,12 @@ async function fallbackText(ctx) {
   return text;
 }
 
-export default {
+export default defineCommand({
   name: ['日历', 'rili', 'calendar'],
   description: '查今天是什么日子：公历、农历、干支、星座、节日、节气',
   usage: '/日历',
 
-  async handler(ctx) {
+  async run(ctx) {
     // 首选：卡片
     if (await fireCard(ctx, 'calendar')) return '';
     // 降级：文本（保证任何时候都能用）
@@ -43,4 +44,4 @@ export default {
       return `日历暂时算不出来：${e instanceof Error ? e.message : String(e)}`;
     }
   },
-};
+});;

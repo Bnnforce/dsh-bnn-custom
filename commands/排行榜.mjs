@@ -4,6 +4,8 @@
  * 打开「排行榜」卡片（botplay/points-board.mjs）。
  * 卡片打不开时降级为纯文本榜。
  */
+import { defineCommand } from '../lib/core/command.mjs';
+import { reply as say } from '../lib/core/reply.mjs';
 import { fireCard } from '../lib/pure/card-kit.mjs';
 import { DATA_ROOT, EXT_ROOT, WORKSPACE_ROOT } from '../lib/pack-paths.mjs';
 import { POINTS_ROOT, GROUPS_JSON } from '../lib/dirs.mjs';
@@ -46,16 +48,7 @@ function peerOf(ctx) {
   return { gid: /^[0-9A-Fa-f]{32}$/.test(gid) ? gid : '', uid };
 }
 
-async function say(ctx, md) {
-  const caps = ctx?.caps ?? ctx;
-  if (typeof caps?.markdown === 'function') {
-    try {
-      const ok = await caps.markdown(md);
-      if (ok) return '';
-    } catch { /* 落到返回文本 */ }
-  }
-  return md;
-}
+
 
 async function groupNameOf(gid) {
   try {
@@ -81,12 +74,12 @@ async function membersOf(ctx, gid, selfId) {
   }
 }
 
-export default {
+export default defineCommand({
   name: ['排行榜', '积分榜', 'rank', 'paihangbang', 'pointsboard'],
   description: '本群积分排行榜（只显示本群）',
   usage: '/排行榜',
 
-  async handler(ctx) {
+  async run(ctx) {
     // 首选：发排行榜卡
     if (await fireCard(ctx, 'points-board')) return '';
 
@@ -107,4 +100,4 @@ export default {
     const groupName = gid ? await groupNameOf(gid) : '';
     return await say(ctx, pts.renderBoard(rows, { groupName, selfOpenid: uid }));
   },
-};
+});;

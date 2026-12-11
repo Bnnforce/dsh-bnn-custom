@@ -11,6 +11,7 @@
  *      昵称显示（可选）走脱敏后的 n 字段。
  * ═══════════════════════════════════════════════════════════════════════════
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { appendLogRotating } from '../lib/log-rotate.mjs';
 import { join } from 'node:path';
@@ -39,13 +40,7 @@ const MAX_SHOW = 5;
 /** 单条最大长度。 */
 const MAX_LEN = 40;
 
-async function say(ctx, md) {
-  const caps = ctx?.caps ?? ctx;
-  if (typeof caps?.markdown === 'function') {
-    try { if (await caps.markdown(md)) return ''; } catch { /* 落回文本 */ }
-  }
-  return md;
-}
+
 
 /**
  * 读存档里「同月同日」的所有记录（跨年）。
@@ -106,12 +101,12 @@ function clip(s, n = MAX_LEN) {
   return t.length <= n ? t : t.slice(0, n) + '…';
 }
 
-export default {
+export default defineCommand({
   name: ['去年今天', 'quniantoday', 'timemachine', '去年今日'],
   description: '翻出往年今天群里说过的话',
   usage: '/去年今天',
 
-  async handler(ctx) {
+  async run(ctx) {
     const { gid } = commandPeer(ctx);
     if (!gid) return await say(ctx, '这个命令只能在群里用。');
 
@@ -168,4 +163,4 @@ export default {
     lines.push('（从长期存档里翻出来的，不会跨群）');
     return await say(ctx, lines.join('\n'));
   },
-};
+});;

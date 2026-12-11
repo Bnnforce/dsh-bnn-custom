@@ -24,6 +24,7 @@
  *   两个都失败 → 只用元数据
  * ═══════════════════════════════════════════════════════════════════════════
  */
+import { defineTool } from '../lib/core/tool.mjs';
 import { watchManual, resolveConfig } from '../lib/roam/index.mjs';
 
 /** 安全诊断（失败静默，不抛）。 */
@@ -82,7 +83,7 @@ function idsOf(ctx, env) {
   return { gid, openid, scope };
 }
 
-export default {
+export default defineTool({
   name,
   expose: 'qq',
   description:
@@ -120,7 +121,7 @@ export default {
     }
   },
 
-};
+});;
 
 /**
  * 工具的实际实现（模块级函数，**不依赖 this**）。

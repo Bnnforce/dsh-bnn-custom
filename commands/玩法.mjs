@@ -8,14 +8,15 @@
  *
  * 历史：2026-11-29 随小店归档一起被移走，2026-11-30 恢复；小店本身 2026-12-06 删除。
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import { fireCard } from '../lib/pure/card-kit.mjs';
 
-export default {
+export default defineCommand({
   name: ['玩法', 'play', 'wanfa', 'games'],
   description: '看能玩什么：签到、抽签、猜拳、骰子、日历、排行榜、抽奖…',
   usage: '/玩法',
 
-  async handler(ctx) {
+  async run(ctx) {
     // 首选：发玩法卡
     if (await fireCard(ctx, 'playground')) return '';
 
@@ -48,4 +49,4 @@ export default {
     }
     return md;
   },
-};
+});;

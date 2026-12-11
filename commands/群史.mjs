@@ -5,28 +5,23 @@
  *   /群史          看编年史（没有就提示还在攒）
  *   /群史 事件     看事件账本（最近 10 条）
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import { readChronicle, readEvents } from '../lib/chronicle/store.mjs';
 import { commandPeer } from '../lib/pure/card-kit.mjs';
 
-async function say(ctx, md) {
-  const caps = ctx?.caps ?? ctx;
-  if (typeof caps?.markdown === 'function') {
-    try { if (await caps.markdown(md)) return ''; } catch { /* 落回文本 */ }
-  }
-  return md;
-}
+
 
 function fmtDate(ms) {
   const d = new Date(Number(ms) || 0);
   return `${d.getMonth() + 1}/${d.getDate()}`;
 }
 
-export default {
+export default defineCommand({
   name: ['群史', 'qunshi', 'chronicle'],
   description: '这个群一起经历过什么',
   usage: '/群史 [事件]',
 
-  async handler(ctx) {
+  async run(ctx) {
     const { gid } = commandPeer(ctx);
     if (!gid) return await say(ctx, '这个命令只能在群里用。');
 
@@ -70,4 +65,4 @@ export default {
 
     return await say(ctx, String(text));
   },
-};
+});;

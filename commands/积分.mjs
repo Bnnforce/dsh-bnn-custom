@@ -8,6 +8,8 @@
  *
  * ⚠️ 命令上下文用 ctx.caps.peerId（不是 ctx.event.peerId），已踩过坑。
  */
+import { defineCommand } from '../lib/core/command.mjs';
+import { reply as say } from '../lib/core/reply.mjs';
 import { pathToFileURL } from 'node:url';
 import { DATA_ROOT, EXT_ROOT, WORKSPACE_ROOT } from '../lib/pack-paths.mjs';
 import { POINTS_ROOT, GROUPS_JSON } from '../lib/dirs.mjs';
@@ -85,23 +87,14 @@ async function membersOf(ctx, gid, selfId) {
  * 输出 markdown（含 `##` / `**` 的命令必须自己走 markdown 通道，
  * 否则 QQ 会把语法当字面文字显示）。
  */
-async function say(ctx, md) {
-  const caps = ctx?.caps ?? ctx;
-  if (typeof caps?.markdown === 'function') {
-    try {
-      const ok = await caps.markdown(md);
-      if (ok) return '';
-    } catch { /* 落到返回文本 */ }
-  }
-  return md;
-}
 
-export default {
+
+export default defineCommand({
   name: ['积分', 'points', 'jifen'],
   description: '积分：/积分 看余额；/积分 排行 看本群榜；/积分 清空 删档',
   usage: '/积分 [排行|清空]',
 
-  async handler(ctx) {
+  async run(ctx) {
     const raw = String(ctx?.command?.raw ?? ctx?.rawArgs ?? '').trim();
     const { gid, uid } = peerOf(ctx);
 
@@ -157,4 +150,4 @@ export default {
     lines.push('· `/签到`　领今日 +5');
     return await say(ctx, lines.join('\n'));
   },
-};
+});;

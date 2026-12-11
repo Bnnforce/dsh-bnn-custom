@@ -23,6 +23,7 @@
  *   · 历史趋势 → 只说"比昨天/上周"的大方向，不罗列数字
  * ═══════════════════════════════════════════════════════════════════════════
  */
+import { defineCommand } from '../lib/core/command.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
@@ -102,12 +103,12 @@ function describeAxes(axes) {
   return parts;
 }
 
-export default {
+export default defineCommand({
   name,
   description: '查看她现在的状态（仅主人；人话，不是数值）',
   usage: '/状态 或 /状态 一周',
 
-  async handler(ctx) {
+  async run(ctx) {
     // 权限：情绪是私人的，只给主人
     const caps = ctx?.caps ?? ctx;
     const owners = Array.isArray(caps?.owners) ? caps.owners : [];
@@ -223,4 +224,4 @@ export default {
     }
     return { kind: 'text', content: md };
   },
-};
+});;

@@ -22,7 +22,10 @@
  * ⚠️ 命令上下文用 ctx.caps.peerId / ctx.caps.actorOpenid，
  *    不是 ctx.event.peerId（踩过坑）；commandPeer 已封装好。
  */
+import { defineCommand } from '../lib/core/command.mjs';
+import { reply as say } from '../lib/core/reply.mjs';
 import { commandPeer } from '../lib/pure/card-kit.mjs';
+import { triggerCard } from '../lib/card-bridge.mjs';
 import { EXT_ROOT } from '../lib/pack-paths.mjs';
 import { POINTS_ROOT } from '../lib/dirs.mjs';
 
@@ -46,26 +49,17 @@ function makePoints() {
 }
 
 /** 输出 markdown（含 ## / ** 必须自己走 markdown 通道）。 */
-async function say(ctx, md) {
-  const caps = ctx?.caps ?? ctx;
-  if (typeof caps?.markdown === 'function') {
-    try {
-      const ok = await caps.markdown(md);
-      if (ok) return '';
-    } catch { /* 落到返回文本 */ }
-  }
-  return md;
-}
+
 
 /** 结算后的「下一步」提示（命令通道不支持按钮，只能给文本入口）。 */
 const NEXT_HINT = '🎴 /抽签　✊ /猜拳　🎲 /骰子　💞 /结缘　📊 /排行榜';
 
-export default {
+export default defineCommand({
   name: ['签到', 'checkin', 'qiandao'],
   description: '每日签到：+5 积分（打命令即完成）',
   usage: '/签到',
 
-  async handler(ctx) {
+  async run(ctx) {
     const { uid } = commandPeer(ctx);
     const openid = String(uid || '').trim();
     if (!openid) return await say(ctx, '认不出你是谁，签不了。');
@@ -86,12 +80,17 @@ export default {
     if (r.reason === 'ALREADY') return await renderAlready(ctx, st);
     return await say(ctx, '签到没成功，稍后再试。');
   },
-};
+});;
 
 /**
  * 签到成功：优先发卡片（带下一步按钮），卡片不可用则回文本。
  */
 async function renderSuccess(ctx, r, st) {
+  // 主路径：走 botplay 的 daily-checkin 卡片（带按钮，命令通道发不出 ctx.card）
+  const cardErr = await triggerCard(ctx, 'daily-checkin');
+  if (!cardErr) return '';
+
+  // 兜底：卡片系统不可用 → 文本（保证一定有反应）
   const md = [
     '## ✅ 签到成功',
     '',
@@ -100,10 +99,6 @@ async function renderSuccess(ctx, r, st) {
     '',
     NEXT_HINT,
   ].join('\n');
-
-  // 2026-12-11 修：命令通道 sendCmdResult 只发 string / {kind:text}，
-  //   ctx.card() 设了内容也不会被发送 => 返回空串等于静默（实测「发了没反应」）。
-  //   命令里一律走 markdown 文本；卡片只走 botplay（fireCard/triggerCard）。
   return await say(ctx, md);
 }
 
@@ -111,6 +106,9 @@ async function renderSuccess(ctx, r, st) {
  * 今天已签过：说明清楚 + 给下一步入口（**不要只说"明天再来"**）。
  */
 async function renderAlready(ctx, st) {
+  const cardErr = await triggerCard(ctx, 'daily-checkin');
+  if (!cardErr) return '';
+
   const md = [
     '## 📅 今天已经签过了',
     '',
@@ -118,6 +116,5 @@ async function renderAlready(ctx, st) {
     '',
     NEXT_HINT,
   ].join('\n');
-
   return await say(ctx, md);
 }

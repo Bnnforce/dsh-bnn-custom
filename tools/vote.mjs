@@ -1,4 +1,5 @@
 import { join } from 'node:path';
+import { defineTool } from '../lib/core/tool.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 
 /**
@@ -381,7 +382,7 @@ async function finish(env, v, byWhom, byName) {
   return { first, block, woke: false };
 }
 
-export default {
+export default defineTool({
   name: TOOL,
   description: '群投票（可多选）：start=发起 / add=中途加选项 / status=看票数 / end=结束结算；卡片最后一行自带「结束投票」按钮；支持多投票并存、最多 20 个选项、可设定时结束；结束时结果会通知 AI。',
   inputSchema: {
@@ -537,4 +538,4 @@ export default {
     // ★ 中途回执只报这一票（主人要求：别甩整张表，完整结算只在结束时给）
     return `✅ ${name} 「${LETTERS[idx]}. ${v.options[idx]}」+1 票（当前 ${cnt} 票）`;
   },
-};
+});;
