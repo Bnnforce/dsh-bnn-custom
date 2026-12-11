@@ -1,6 +1,6 @@
 {
   "name": "bnn-custom",
-  "version": "2.50.0",
+  "version": "2.50.1",
   "private": true,
   "//": "⚠️ 禁止添加 \"type\": \"module\"。本包内含 UMD/CJS 依赖（lib/lunar/lunar.js），一旦声明 type=module 会导致 require 失效。",
   "description": "QQ 机器人扩展包（积分/玩法/群史/日记/黑话/结缘…），作为 DSH 插件安装后自动铺到 qqbot 扩展目录",
