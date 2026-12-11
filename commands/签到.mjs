@@ -25,7 +25,6 @@
 import { commandPeer } from '../lib/pure/card-kit.mjs';
 import { EXT_ROOT } from '../lib/pack-paths.mjs';
 import { POINTS_ROOT } from '../lib/dirs.mjs';
-import { writeCard } from '../lib/pure/card-write.mjs';
 
 // ★ 2026-11-26 性能修复：移除缓存破坏 import（每次新建模块实例会泄漏）。
 const __MOD_CACHE = new Map();
@@ -58,14 +57,8 @@ async function say(ctx, md) {
   return md;
 }
 
-/** 结算后的「下一步」按钮 —— 与 botplay/daily-checkin 保持一致。 */
-const NEXT_BUTTONS = [
-  { id: 'go:fortune', label: '🎴 抽签', style: 1, botAction: { type: 'reply_text', text: '' } },
-  { id: 'go:rps', label: '✊ 猜拳', style: 1, botAction: { type: 'reply_text', text: '' } },
-  { id: 'go:dice', label: '🎲 骰子', style: 1, botAction: { type: 'reply_text', text: '' } },
-  { id: 'go:pairing', label: '💞 结缘', style: 1, botAction: { type: 'reply_text', text: '' } },
-  { id: 'go:board', label: '📊 排行榜', style: 1, botAction: { type: 'reply_text', text: '' } },
-];
+/** 结算后的「下一步」提示（命令通道不支持按钮，只能给文本入口）。 */
+const NEXT_HINT = '🎴 /抽签　✊ /猜拳　🎲 /骰子　💞 /结缘　📊 /排行榜';
 
 export default {
   name: ['签到', 'checkin', 'qiandao'],
@@ -105,16 +98,12 @@ async function renderSuccess(ctx, r, st) {
     `💰 签到 **+${r.points}** 积分　·　余额 **${r.balance}**`,
     `🔥 连续 **${r.totalDays}** 天`,
     '',
-    '还能去这些地方拿分 👇',
+    NEXT_HINT,
   ].join('\n');
 
-  // 尝试发卡片（有按钮才能引导下一步）
-  if (typeof ctx?.card === 'function') {
-    try {
-      writeCard(ctx, md, NEXT_BUTTONS, { buttonsPerRow: 3 });
-      return '';
-    } catch { /* 卡片不可用 → 落到文本 */ }
-  }
+  // 2026-12-11 修：命令通道 sendCmdResult 只发 string / {kind:text}，
+  //   ctx.card() 设了内容也不会被发送 => 返回空串等于静默（实测「发了没反应」）。
+  //   命令里一律走 markdown 文本；卡片只走 botplay（fireCard/triggerCard）。
   return await say(ctx, md);
 }
 
@@ -127,14 +116,8 @@ async function renderAlready(ctx, st) {
     '',
     `💰 当前余额 **${st.balance}**　·　🔥 累计 **${st.totalDays}** 天`,
     '',
-    '还能去这些地方拿分 👇',
+    NEXT_HINT,
   ].join('\n');
 
-  if (typeof ctx?.card === 'function') {
-    try {
-      writeCard(ctx, md, NEXT_BUTTONS, { buttonsPerRow: 3 });
-      return '';
-    } catch { /* 落到文本 */ }
-  }
   return await say(ctx, md);
 }
